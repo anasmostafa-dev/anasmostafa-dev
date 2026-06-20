@@ -1,0 +1,199 @@
+.About {
+    background: linear-gradient(#171928, #0D1117);
+    margin-top: 40px;
+    padding-top: 5rem;
+}
+
+
+.aboutMainGrid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    width: 80%;
+    margin: 0 auto;
+    align-items: stretch;
+}
+
+.divAboutMe {
+    border: 1px solid #8d8d8d8e;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    padding: 32px;
+    height: 100%;
+    box-sizing: border-box;
+}
+
+
+.avatar-circle {
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #8756f3 0%, #4a2aff 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 0 4px rgba(135, 86, 243, 0.15),
+        0 12px 30px rgba(135, 86, 243, 0.35);
+    overflow: hidden;
+}
+
+.avatar-circle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.avatar-circle .avatar-icon {
+    font-size: 48px !important;
+    color: #fff;
+}
+
+.personalInfo {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.personalInfo-title {
+    text-align: right;
+}
+
+.personal-Info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.personal-Info .name {
+    border: 1px solid #8d8d8d8e;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    flex-direction: row;
+    text-align: left;
+    transition: .3s !important;
+    flex: 1;
+}
+
+.personal-Info .name .info-icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: rgba(135, 86, 243, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.personal-Info .name .info-text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    line-height: 1.2;
+}
+
+.personal-Info:hover .name:hover {
+    border-color: #8756f3;
+    cursor: pointer;
+    background: rgba(135, 86, 243, 0.05);
+}
+
+.divDevelopment {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.div-Development {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    width: 80%;
+    gap: 20px;
+    margin-top: 40px;
+    margin-bottom: 60px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.div-Development .performance,
+.Accessibility,
+.cleanCode,
+.UserCenteredDesign {
+    border: 1px solid #8d8d8d8e;
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+    width: 80%;
+    line-height: 2;
+    margin-left: auto;
+    margin-right: auto;
+    margin-top: 20px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.div-Development .performance:hover {
+    border-color: #8756f3;
+    background: rgba(135, 86, 243, 0.05);
+}
+
+[data-aos="fade-left"] {
+    transform: translateX(-50px);
+}
+
+[data-aos="fade-right"] {
+    transform: translateX(50px);
+}
+
+@media (max-width: 900px) {
+
+    /* ✅ تحت 900px: العمودين يرجعوا فوق بعض بدل جنب بعض */
+    .aboutMainGrid {
+        grid-template-columns: 1fr;
+        width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    .divAboutMe {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .avatar-circle {
+        margin: 0 auto;
+    }
+
+    .personalInfo-title {
+        text-align: center;
+    }
+
+    .personal-Info .name {
+        flex-direction: row;
+        text-align: right;
+    }
+
+    .div-Development .performance,
+    .Accessibility,
+    .cleanCode,
+    .UserCenteredDesign {
+        margin-top: 10px;
+    }
+}
+
+[data-aos="fade-up"].aos-animate {
+    transform: scale(1);
+    opacity: 1;
+    transition-duration: 1s !important;
+    transition-timing-function: ease !important;
+}
