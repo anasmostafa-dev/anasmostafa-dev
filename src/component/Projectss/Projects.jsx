@@ -16,7 +16,7 @@ import {
 
 const cardData = [
   {
-    image: "/eshop.png",
+    image: "/eshop.webp",
     projectName: "E-Shop",
     number: "01",
     year: "2026",
@@ -39,7 +39,7 @@ const cardData = [
     githupLink: "https://github.com/anasmostafa-dev/e-shop-api-v1",
   },
   {
-    image: "/story.png",
+    image: "/story.webp",
     projectName: "Story",
     number: "02",
     year: "2026",
@@ -58,7 +58,7 @@ const cardData = [
     private: true,
   },
   {
-    image: "/tasksystem.jpg",
+    image: "/tasksystem.webp",
     projectName: "Task Management",
     number: "03",
     year: "2026",
@@ -79,7 +79,7 @@ const cardData = [
     githupLink: "https://github.com/anasmostafa-dev/task-management",
   },
   {
-    image: "/bookmart.jpg",
+    image: "/bookmart.webp",
     projectName: "Bookmart",
     number: "04",
     year: "2026",
