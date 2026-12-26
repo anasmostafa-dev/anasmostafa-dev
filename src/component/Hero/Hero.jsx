@@ -69,6 +69,8 @@ export default function Hero() {
             className="block h-full w-full rounded-[28px] border-[3px] border-[#00e89a] object-cover object-[center_43%] shadow-[0_0_24px_rgba(0,232,154,0.17)] max-[680px]:rounded-[22px]"
             src="/mi.JPG"
             alt="Anas Mostafa"
+            fetchPriority="high"
+            decoding="async"
           />
         </div>
 

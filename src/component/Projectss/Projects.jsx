@@ -143,6 +143,7 @@ export default function Projects() {
                   src={project.image}
                   alt={project.projectName}
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/65 to-transparent" />
 
