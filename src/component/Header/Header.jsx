@@ -1,175 +1,164 @@
-import "./Header.css";
-import GitHubIcon from "@mui/icons-material/GitHub";
-import LinkedInIcon from "@mui/icons-material/LinkedIn";
-import MoreVertIcon from "@mui/icons-material/MoreVert";
-import Menu from "@mui/material/Menu";
-import MenuItem from "@mui/material/MenuItem";
-import IconButton from "@mui/material/IconButton";
-import InstagramIcon from "@mui/icons-material/Instagram";
-import MusicNoteIcon from "@mui/icons-material/MusicNote";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
-import AOS from "aos";
-import "aos/dist/aos.css";
 import { useEffect, useState } from "react";
 
+const navigationLinks = [
+  { label: "Work", href: "#projects" },
+  { label: "About", href: "#About" },
+  { label: "What I Build", href: "#what-i-build" },
+  { label: "Skills", href: "#skills" },
+  { label: "Contact", href: "#contact" },
+];
+
 export default function Header() {
-  useEffect(() => {
-    AOS.init({ duration: 1000 });
-  }, []);
-
-  const [anchorEl, setAnchorEl] = useState(null);
-  const open = Boolean(anchorEl);
-
-  const handleClick = (event) => {
-    setAnchorEl(event.currentTarget);
-  };
-
-  const handleClose = () => {
-    setAnchorEl(null);
-  };
-
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("#projects");
 
-  const toggleMenuOpen = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = isMobileMenuOpen ? "hidden" : "";
 
-  const [activeLink, setActivelink] = useState("home");
+    const closeOnEscape = (/** @type {KeyboardEvent} */ event) => {
+      if (event.key === "Escape") {
+        setIsMobileMenuOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
+  }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    const sectionIds = navigationLinks.map((item) => item.href.slice(1));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((element) => element !== null);
+
+    if (!elements.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visible[0]?.target?.id) {
+          setActiveHash(`#${visible[0].target.id}`);
+        }
+      },
+      { rootMargin: "-25% 0px -60% 0px", threshold: [0.1, 0.5] },
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
-      <div className="header-glow"></div>
-      <div className="header">
-        <div
-          className="name"
-          data-aos="zoom-in"
-          style={{ display: isMobileMenuOpen ? "none" : "block" }}
+      <header className="sticky top-0 z-[1000] mx-auto mb-8 grid min-h-[82px] w-[min(1200px,calc(100%_-_48px))] grid-cols-[160px_1fr_auto] items-center border-b border-white/10 px-0 backdrop-blur-[18px] max-[1000px]:grid-cols-[130px_1fr_auto] max-[860px]:min-h-[68px] max-[860px]:w-[calc(100%_-_36px)] max-[860px]:grid-cols-[1fr_auto_auto]">
+        <a
+          className="w-fit text-[22px] font-extrabold tracking-[-0.6px] text-white no-underline"
+          href="#Home"
+          onClick={() => setActiveHash("#projects")}
+          aria-label="Anas home"
         >
-          Anas<span>.</span>
-        </div>
+          ANAS<span className="text-[#00e89a]">.</span>
+        </a>
 
-        <div className="links" data-aos="zoom-in">
-          <div className="hamburger" onClick={toggleMenuOpen}>
-            {!isMobileMenuOpen ? <MenuIcon /> : <CloseIcon />}
-          </div>
-          <div className={`links-container ${isMobileMenuOpen ? "open" : ""}`}>
-            <div className="links-glow"></div>
-            <a
-              onClick={() => {
-                setActivelink("home");
-                setIsMobileMenuOpen(false);
-              }}
-              className={activeLink === "home" ? "active" : ""}
-              href="#"
-            >
-              Home
-            </a>
-            <a
-              onClick={() => {
-                setActivelink("about");
-                setIsMobileMenuOpen(false);
-              }}
-              className={activeLink === "about" ? "active" : ""}
-              href="#About"
-            >
-              About
-            </a>
-            <a
-              onClick={() => {
-                setActivelink("skills");
-                setIsMobileMenuOpen(false);
-              }}
-              className={activeLink === "skills" ? "active" : ""}
-              href="#skills"
-            >
-              Skills
-            </a>
-            <a
-              onClick={() => {
-                setActivelink("projects");
-                setIsMobileMenuOpen(false);
-              }}
-              className={activeLink === "projects" ? "active" : ""}
-              href="#projects"
-            >
-              Projects
-            </a>
-            <a
-              onClick={() => {
-                setActivelink("contact");
-                setIsMobileMenuOpen(false);
-              }}
-              className={activeLink === "contact" ? "active" : ""}
-              href="#contact"
-            >
-              Contact
-            </a>
-            <div className="linkss">
-              <a href="https://github.com/anasmostafa-dev" target="_blank">
-                <GitHubIcon />
-              </a>
+        <button
+          className="order-3 hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-transparent text-[#f4f7f5] transition hover:border-[#00e89a] hover:text-[#00e89a] max-[860px]:inline-flex"
+          type="button"
+          aria-label={
+            isMobileMenuOpen ? "Close navigation menu" : "Open navigation menu"
+          }
+          aria-expanded={isMobileMenuOpen}
+          onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+        >
+          {isMobileMenuOpen ? <CloseIcon /> : <MenuIcon />}
+        </button>
+
+        <nav
+          aria-label="Primary navigation"
+          className="flex items-center justify-end gap-8 max-[1000px]:gap-5 max-[860px]:hidden"
+        >
+          {navigationLinks.map(({ label, href }) => {
+            const isActive = activeHash === href;
+            return (
               <a
-                href="https://www.linkedin.com/in/anas-mostafa-015858207/"
-                target="_blank"
+                key={label}
+                href={href}
+                onClick={() => setActiveHash(href)}
+                className={`text-[12px] font-medium no-underline transition-colors hover:text-[#00e89a] ${
+                  isActive ? "font-bold text-[#00e89a]" : "text-[#b8bfbc]"
+                }`}
               >
-                <LinkedInIcon />
+                {label}
               </a>
+            );
+          })}
+        </nav>
 
-              <IconButton onClick={handleClick}>
-                <MoreVertIcon style={{ color: "#8d8d8d" }} />
-              </IconButton>
+        <a
+          className="ml-8 inline-flex min-h-10 items-center gap-2.5 rounded-full border border-white/15 px-4 text-[12px] font-medium text-white no-underline transition-colors hover:border-[#00e89a] hover:bg-[#00e89a]/5 max-[1000px]:ml-5 max-[860px]:ml-0 max-[680px]:px-3 max-[680px]:text-xs"
+          href="#contact"
+        >
+          <span className="h-2 w-2 rounded-full bg-[#00e89a] shadow-[0_0_10px_rgba(0,232,154,0.7)]" />
+          Let&apos;s talk
+        </a>
+      </header>
 
-              <Menu
-                anchorEl={anchorEl}
-                open={open}
-                onClose={handleClose}
-                PaperProps={{
-                  style: {
-                    borderRadius: "12px",
-                    backgroundColor: "#0E0E1B",
-                    color: "#c3c3c3ff",
-                  },
-                }}
-              >
-                <MenuItem onClick={handleClose}>
-                  <a
-                    className="menuHover"
-                    href="https://www.instagram.com/anas.gad12?igsh=enNjdWFrZHlsdnN1"
-                    target="_blank"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      color: "inherit",
-                      textDecoration: "none",
-                    }}
-                  >
-                    <InstagramIcon />
-                  </a>
-                </MenuItem>
+      {/* Right Side Drawer */}
+      {isMobileMenuOpen && (
+        <div
+          className="drawer-backdrop fixed inset-0 z-[2000] flex justify-end bg-black/65 backdrop-blur-xs min-[861px]:hidden"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <aside
+            role="dialog"
+            aria-modal="true"
+            aria-label="Navigation drawer"
+            onClick={(e) => e.stopPropagation()}
+            className="drawer-panel relative flex h-full w-[60%] min-w-[280px] max-w-[605px] flex-col justify-center gap-3 border-l border-[rgba(0,232,154,0.10)] bg-[#050908] bg-[radial-gradient(circle_at_70%_45%,rgba(0,232,154,0.13),transparent_38%)] px-8 pb-20 max-[520px]:w-[60%] max-[520px]:min-w-0 max-[520px]:px-5"
+          >
+            <button
+              className="absolute top-4 right-4 flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-transparent text-white transition hover:border-[#00e89a] hover:text-[#00e89a]"
+              type="button"
+              aria-label="Close navigation menu"
+              onClick={() => setIsMobileMenuOpen(false)}
+            >
+              <CloseIcon />
+            </button>
 
-                <MenuItem onClick={handleClose}>
-                  <a
-                    className="menuHover"
-                    href="https://www.tiktok.com/@anas.gad12?_r=1&_d=ei3he30gb8ibh1&sec_uid=MS4wLjABAAAAqVH_FjN-nLdbLGvr2VdQR9zdPx8Mc2vOfVEWhC5260Q0fTg4N4qkiAOxZIyriyxy&share_author_id=6943320918945678342&sharer_language=ar&source=h5_m&u_code=dhj4glcl6cac83&timestamp=1758360643&user_id=6943320918945678342&sec_user_id=MS4wLjABAAAAqVH_FjN-nLdbLGvr2VdQR9zdPx8Mc2vOfVEWhC5260Q0fTg4N4qkiAOxZIyriyxy&item_author_type=1&utm_source=copy&utm_campaign=client_share&utm_medium=android&share_iid=7550005869367297800&share_link_id=bd68a0b8-1e1c-4535-8f4c-dc103ae0ef8e&share_app_id=1233&ugbiz_name=ACCOUNT&ug_btm=b8727%2Cb4907&social_share_type=5&enable_checksum=1"
-                    target="_blank"
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: "8px",
-                      color: "inherit",
-                      textDecoration: "none",
-                    }}
-                  >
-                    <MusicNoteIcon />
-                  </a>
-                </MenuItem>
-              </Menu>
-            </div>
-          </div>
+            <p className="absolute top-7 left-8 text-[11px] font-extrabold tracking-[0.18em] text-[#00e89a] uppercase max-[520px]:left-6">
+              Navigation
+            </p>
+
+            {navigationLinks.map(({ label, href }) => {
+              const isActive = activeHash === href;
+              return (
+                <a
+                  key={label}
+                  href={href}
+                  onClick={() => {
+                    setActiveHash(href);
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className={`w-full border-b border-white/10 py-3 text-[22px] leading-tight font-bold no-underline transition-colors max-[520px]:text-[20px] ${
+                    isActive
+                      ? "text-[#00e89a]"
+                      : "text-[#b8bfbc] hover:text-[#00e89a]"
+                  }`}
+                >
+                  {label}
+                </a>
+              );
+            })}
+          </aside>
         </div>
-      </div>
+      )}
     </>
   );
 }

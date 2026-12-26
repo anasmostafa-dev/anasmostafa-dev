@@ -1,5 +1,3 @@
-import "./Skills.css";
-import { Typography } from "@mui/material";
 import {
   SiReact,
   SiHtml5,
@@ -30,14 +28,11 @@ import PlaylistAddCheckCircleIcon from "@mui/icons-material/PlaylistAddCheckCirc
 import BuildIcon from "@mui/icons-material/Build";
 import TerminalIcon from "@mui/icons-material/Terminal";
 import LockIcon from "@mui/icons-material/Lock";
-import AOS from "aos";
-import "aos/dist/aos.css";
-import { useEffect } from "react";
 import { Lock } from "@mui/icons-material";
 
 const skillsData = [
   {
-    icon: <SiReact color="#8756f3" />,
+    icon: <SiReact className="text-[#00e89a]" />,
     title: "Front-End Development",
     desc: "Building responsive, modern UIs with efficient styling and component architecture.",
     items: [
@@ -51,7 +46,7 @@ const skillsData = [
     ],
   },
   {
-    icon: <SiServerfault size={"23px"} style={{ color: "#8756f3" }} />,
+    icon: <SiServerfault className="text-[23px] text-[#00e89a]" />,
     title: "Back-End Development",
     desc: "Building secure and scalable server-side logic and database structures.",
     items: [
@@ -63,17 +58,17 @@ const skillsData = [
     ],
   },
   {
-    icon: <LockIcon sx={{ color: "#8756f3" }} />,
+    icon: <LockIcon className="text-[#00e89a]" />,
     title: "Authentication & Security",
     desc: "Implementing secure user access and data protection standards.",
     items: [
       { icon: <SiJsonwebtokens />, label: "JWT" },
-      { icon: <Lock style={{ fontSize: "16px" }} />, label: "Bcrypt (Encryption)" },
+      { icon: <Lock className="text-base" />, label: "Bcrypt (Encryption)" },
       { icon: <SiBuildkite size={"15px"} />, label: "Cookies Management" },
     ],
   },
   {
-    icon: <PlaylistAddCheckCircleIcon sx={{ color: "#8756f3" }} />,
+    icon: <PlaylistAddCheckCircleIcon className="text-[#00e89a]" />,
     title: "State Management",
     desc: "Handling complex application state efficiently for scalable applications.",
     items: [
@@ -82,7 +77,7 @@ const skillsData = [
     ],
   },
   {
-    icon: <BuildIcon sx={{ color: "#8756f3" }} />,
+    icon: <BuildIcon className="text-[#00e89a]" />,
     title: "Development Tools",
     desc: "Accelerating execution and code quality with advanced modern development tools.",
     items: [
@@ -93,7 +88,7 @@ const skillsData = [
     ],
   },
   {
-    icon: <TerminalIcon sx={{ color: "#8756f3" }} />,
+    icon: <TerminalIcon className="text-[#00e89a]" />,
     title: "Version Control & Deployment",
     desc: "Managing collaborative workflows, pipeline configurations, and multi-environment cloud deployments.",
     items: [
@@ -104,89 +99,56 @@ const skillsData = [
 ];
 
 export default function Skills() {
-  useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      easing: "ease-in-out",
-    });
-  }, []);
-
   return (
-    <section id="skills" className="container">
-      <div data-aos="fade-up">
-        <Typography
-          sx={{
-            textDecoration: "underline",
-            textDecorationThickness: "5px",
-            textUnderlineOffset: "20px",
-            textDecorationColor: "#8756f3",
-            textAlign: "center",
-            marginBottom: "40px",
-            fontWeight: "900",
-            "@media (max-width: 768px)": {
-              fontSize: "30px",
-              textDecorationThickness: "3px",
-              textUnderlineOffset: "12px",
-            },
-          }}
-          variant="h3"
-        >
-          My Skills
-        </Typography>
-        <Typography
-          sx={{
-            color: "#8d8d8d",
-            textAlign: "center",
-            width: "90%",
-            marginRight: "auto",
-            marginLeft: "auto",
-          }}
-        >
-          I've engineered end-to-end applications leveraging a powerful suite of
-          Full-Stack technologies. Here are my core architectural and styling
-          fields of expertise:
-        </Typography>
+    <section
+      id="skills"
+      className="mx-auto w-[min(1200px,calc(100%_-_48px))] py-20 max-[680px]:w-[calc(100%_-_36px)] max-[680px]:py-14"
+    >
+      <div
+        className="mb-12 grid grid-cols-[1fr_320px] items-end gap-8 max-[680px]:grid-cols-1 max-[680px]:gap-4"
+        data-aos="fade-up"
+      >
+        <div>
+          <p className="mb-3 text-xs font-extrabold tracking-[0.16em] text-[#00e89a] uppercase">
+            What I work with
+          </p>
+          <h2 className="text-[clamp(48px,6vw,72px)] leading-[0.95] font-extrabold tracking-[-3px] text-white">
+            My <span className="text-[#00e89a]">skills.</span>
+          </h2>
+        </div>
+        <p className="pb-1 text-sm leading-6 text-[#999]">
+          The technologies and tools I use to build reliable, modern full-stack
+          applications.
+        </p>
       </div>
 
-      <div className="mySkillsContainer">
-        {skillsData.map((box, index) => {
+      <div className="grid grid-cols-3 gap-5 max-[900px]:grid-cols-2 max-[600px]:grid-cols-1">
+        {skillsData.map((box) => {
           return (
-            <div key={index} className="box" data-aos="zoom-in">
-              <Typography
-                sx={{
-                  display: "flex",
-                  justifyContent: "flex-start",
-                  alignItems: "center",
-                  fontSize: "30px",
-                  marginBottom: "15px",
-                }}
-              >
+            <div
+              key={box.title}
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-white/[0.055] to-white/[0.015] p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#00e89a]/40 hover:shadow-[0_16px_40px_rgba(0,232,154,0.08)] max-[600px]:p-5"
+              data-aos="fade-up"
+            >
+              <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-[#00e89a]/20 bg-[#00e89a]/[0.08] text-[25px] text-[#00e89a] transition-colors group-hover:bg-[#00e89a]/[0.14]">
                 {box.icon}
-              </Typography>
-              <Typography variant="h6" sx={{ fontWeight: "800" }}>
+              </div>
+              <h3 className="mb-2 text-lg font-extrabold tracking-tight text-white">
                 {box.title}
-              </Typography>
-              <Typography
-                sx={{ color: "#8d8d8d", fontSize: "13px" }}
-                variant="body1"
-              >
+              </h3>
+              <p className="mb-5 text-[13px] leading-[1.65] text-[#999]">
                 {box.desc}
-              </Typography>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "center",
-                  alignItems: "center",
-                  flexWrap: "wrap",
-                  padding: "5px",
-                  gap: "8px",
-                }}
-              >
+              </p>
+              <div className="mt-auto flex flex-wrap gap-2">
                 {box.items.map((item, i) => {
                   return (
-                    <p key={i} className="icons">
-                      {item.icon} &nbsp; {item.label}
-                    </p>
+                    <span
+                      key={i}
+                      className="inline-flex items-center gap-1.5 rounded-md border border-white/10 bg-black/20 px-2.5 py-1.5 text-[11px] text-[#b9c4be] [&_svg]:text-[#00e89a]"
+                    >
+                      {item.icon}
+                      {item.label}
+                    </span>
                   );
                 })}
               </div>

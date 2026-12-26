@@ -1,39 +1,56 @@
-import { Box, Typography } from "@mui/material";
 import IosShareIcon from "@mui/icons-material/IosShare";
 import {
+  SiAuth0,
   SiChartdotjs,
   SiExpress,
-  SiFirebase,
-  SiFramer,
   SiGithub,
-  SiJsonwebtokens,
+  SiGmail,
   SiMongodb,
   SiMui,
   SiNodedotjs,
   SiReact,
-  SiStrapi,
-  SiSwiper,
+  SiRedux,
+  SiStripe,
   SiTailwindcss,
-  SiZod,
 } from "react-icons/si";
-import AOS from "aos";
-import { useEffect } from "react";
-import "./Project.css";
 
 const cardData = [
   {
-    image: "/ERP.png",
-    projectName: "Story (Financial & Installment ERP)",
+    image: "/eshop.png",
+    projectName: "E-Shop",
     number: "01",
     year: "2026",
-    badge: "Full Stack",
+    badge: "E-Commerce Platform",
+    categoryLabel: "E-COMMERCE & SALES ANALYTICS",
     description:
-      "A bespoke ERP solution engineered to replace legacy paper-based workflows with a digitized, automated, and secure ecosystem for managing installment lifecycles, inventory procurement, and real-time financial auditing.",
+      "End-to-end MERN & Express 5 e-commerce platform with Stripe webhooks, atomic bulkWrite stock guards, MongoDB aggregation analytics, and OWASP security.",
     items: [
       { icon: <SiNodedotjs />, label: "Node.js" },
       { icon: <SiExpress />, label: "Express" },
       { icon: <SiMongodb />, label: "MongoDB" },
-      { icon: <SiJsonwebtokens />, label: "JWT" },
+      { icon: <SiReact />, label: "React" },
+      { icon: <SiTailwindcss />, label: "Tailwind" },
+      { icon: <SiRedux />, label: "Redux" },
+      { icon: <SiStripe />, label: "Stripe" },
+      { icon: <SiAuth0 />, label: "OWASP Security" },
+      { icon: <SiGmail />, label: "Nodemailer" },
+    ],
+    liveLink: "https://eshop-beta-nine.vercel.app",
+    githupLink: "https://github.com/anasmostafa-dev/e-shop-api-v1",
+  },
+  {
+    image: "/story.png",
+    projectName: "Story",
+    number: "02",
+    year: "2026",
+    badge: "Business System",
+    categoryLabel: "BUSINESS SYSTEM & ERP",
+    description:
+      "A bespoke ERP solution replacing legacy paper workflows with automated installments, inventory procurement, and financial auditing.",
+    items: [
+      { icon: <SiNodedotjs />, label: "Node.js" },
+      { icon: <SiExpress />, label: "Express" },
+      { icon: <SiMongodb />, label: "MongoDB" },
       { icon: <SiReact />, label: "React" },
     ],
     liveLink: null,
@@ -41,18 +58,18 @@ const cardData = [
     private: true,
   },
   {
-    image: "/taskManagement.png",
+    image: "/tasksystem.jpg",
     projectName: "Task Management",
-    number: "02",
+    number: "03",
     year: "2026",
-    badge: "Full Stack",
+    badge: "Dashboard & Workflow",
+    categoryLabel: "DASHBOARDS & WORKFLOW APPS",
     description:
-      "A full-stack task management system that enables teams to organize, track, and export their work with role-based authentication, file attachments, and visual progress analytics.",
+      "Full-stack task system with role-based auth, file attachments, exportable reports, and visual progress tracking.",
     items: [
       { icon: <SiNodedotjs />, label: "Node.js" },
       { icon: <SiExpress />, label: "Express" },
       { icon: <SiMongodb />, label: "MongoDB" },
-      { icon: <SiJsonwebtokens />, label: "JWT" },
       { icon: <SiReact />, label: "React" },
       { icon: <SiMui />, label: "MUI" },
       { icon: <SiTailwindcss />, label: "Tailwind" },
@@ -62,18 +79,18 @@ const cardData = [
     githupLink: "https://github.com/anasmostafa-dev/task-management",
   },
   {
-    image: "/bookStore.png",
-    projectName: "Bookstore",
-    number: "03",
+    image: "/bookmart.jpg",
+    projectName: "Bookmart",
+    number: "04",
     year: "2026",
-    badge: "Full Stack",
+    badge: "E-Commerce Platform",
+    categoryLabel: "E-COMMERCE & INVENTORY",
     description:
       "E-commerce platform with JWT authentication, role-based access, and a full admin panel for inventory management.",
     items: [
       { icon: <SiNodedotjs />, label: "Node.js" },
       { icon: <SiExpress />, label: "Express" },
       { icon: <SiMongodb />, label: "MongoDB" },
-      { icon: <SiJsonwebtokens />, label: "JWT" },
       { icon: <SiReact />, label: "React" },
       { icon: <SiMui />, label: "MUI" },
       { icon: <SiTailwindcss />, label: "Tailwind" },
@@ -81,186 +98,115 @@ const cardData = [
     liveLink: "https://bookstore-frontend-flame.vercel.app",
     githupLink: "https://github.com/anasmostafa-dev/bookstore-backend",
   },
-  {
-    image: "/dashboard.png",
-    projectName: "Admin Dashboard",
-    number: "04",
-    year: "2026",
-    badge: "Frontend",
-    description:
-      "Feature-rich admin panel with interactive data visualizations, user management, and real-time analytics charts.",
-    items: [
-      { icon: <SiReact />, label: "React" },
-      { icon: <SiFirebase />, label: "Firebase" },
-      { icon: <SiMui />, label: "MUI" },
-      { icon: <SiChartdotjs />, label: "Nivo-Charts" },
-    ],
-    liveLink: "https://admin-dashboard-7671f.web.app/",
-    githupLink: "https://github.com/anasmostafa-dev/admin-dashbro",
-  },
 ];
 
 export default function Projects() {
-  useEffect(() => {
-    AOS.init({ duration: 1000 });
-  }, []);
-
   return (
-    <section id="projects" className="containerProjects">
-      <div data-aos="fade-up">
-        <Typography
-          variant="h4"
-          sx={{
-            textDecoration: "underline",
-            textDecorationThickness: "5px",
-            textUnderlineOffset: "20px",
-            textDecorationColor: "#8756f3",
-            textAlign: "center",
-            marginTop: "60px",
-            marginBottom: "40px",
-            fontWeight: "800",
-            "@media (max-width: 768px)": {
-              fontSize: "30px",
-              textDecorationThickness: "3px",
-              textUnderlineOffset: "14px",
-            },
-          }}
-        >
-          Recent Projects
-        </Typography>
-        <Typography
-          variant="body1"
-          sx={{ color: "#8d8d8d", textAlign: "center" }}
-        >
-          A selection of featured projects I've worked on, along with other
-          projects demonstrating my skills.
-        </Typography>
+    <section
+      id="projects"
+      className="mx-auto w-[min(1200px,calc(100%-48px))] py-20 max-[680px]:w-[calc(100%-36px)] max-[680px]:py-14"
+    >
+      <div
+        className="mb-12 grid grid-cols-[1fr_320px] items-end gap-8 max-[680px]:grid-cols-1 max-[680px]:gap-4"
+        data-aos="fade-up"
+      >
+        <div>
+          <p className="mb-3 text-xs font-extrabold tracking-[0.16em] text-[#00e89a] uppercase">
+            A little of what I do
+          </p>
+          <h2 className="text-[clamp(48px,6vw,72px)] leading-[0.95] font-extrabold tracking-[-3px] text-white">
+            Selected <span className="text-[#00e89a]">work.</span>
+          </h2>
+        </div>
+        <p className="pb-1 text-sm leading-6 text-[#999]">
+          A selection of web platforms and full-stack solutions built for
+          practical, real-world use.
+        </p>
       </div>
 
-      <div
-        style={{
-          marginTop: "4rem",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-        }}
-        className="featured-projects-list"
-      >
+      <div className="grid grid-cols-2 gap-x-7 gap-y-12 max-[680px]:grid-cols-1 max-[680px]:gap-y-9">
         {cardData.map((project, i) => {
-          const isReversed = i % 2 === 1;
+          const caseStudyLink = project.liveLink;
+          const gitHubLink = project.githupLink;
 
           return (
-            <div
-              key={i}
-              className={`featured-card${isReversed ? " reverse" : ""}`}
-              style={{
-                flexDirection: isReversed ? "row-reverse" : "row",
-                width: "100%",
-              }}
+            <article
+              key={project.number}
+              className="group min-w-0"
               data-aos="fade-up"
               data-aos-delay={i * 100}
             >
-              {/* جزء الصورة */}
-              <div className="featured-card-image">
-                <span className="featured-card-number">{project.number}</span>
-
-                <span
-                  className={`featured-type-badge ${
-                    project.badge === "Full Stack" ? "fullstack" : "frontend"
-                  }`}
-                >
-                  {project.badge}
-                </span>
-
+              {/* صورة أعرض وأخف ارتفاعاً */}
+              <div className="relative aspect-16/10 overflow-hidden rounded-2xl border border-white/10 bg-[#101312]">
                 <img
+                  className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                   src={project.image}
                   alt={project.projectName}
                   loading="lazy"
                 />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-linear-to-t from-black/65 to-transparent" />
 
-                <div
-                  className={`featured-card-overlay${
-                    project.private ? " always-on" : ""
-                  }`}
-                >
-                  
-                    <>
-                      {project.liveLink && (
-                        <a
-                          href={project.liveLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="featured-overlay-btn live"
-                        >
-                          Live{" "}
-                          <IosShareIcon style={{ fontSize: 15, marginLeft: 4 }} />
-                        </a>
-                      )}
-                      {project.githupLink && (
-                        <a
-                          href={project.githupLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="featured-overlay-btn gh"
-                        >
-                          <SiGithub size={15} /> GitHub
-                        </a>
-                      )}
-                    </>
-                  
-                </div>
+                <span className="absolute bottom-4 left-4 rounded-md border border-white/15 bg-black/75 px-3 py-1 text-[10px] font-semibold tracking-[0.12em] text-white uppercase backdrop-blur-sm">
+                  {project.badge}
+                </span>
+
+                {gitHubLink ? (
+                  <a
+                    className="absolute right-4 bottom-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#00e89a] text-black transition-transform hover:scale-110"
+                    href={gitHubLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`View ${project.projectName} on GitHub`}
+                  >
+                    <SiGithub className="text-lg" />
+                  </a>
+                ) : null}
               </div>
 
-              {/* جزء المحتوى */}
-              <div className="featured-card-content">
-                <div className="featured-eyebrow-row">
-                  <span className="featured-eyebrow">Featured Project</span>
-                  <span className="featured-year">{project.year}</span>
-                </div>
-                <h3 className="featured-title">{project.projectName}</h3>
-                <p className="featured-desc">{project.description}</p>
+              {/* تفاصيل مضغوطة ومرتبة */}
+              <div className="pt-4">
+                <p className="mb-1.5 text-[10px] font-extrabold tracking-[0.15em] text-[#00e89a] uppercase">
+                  {project.number} / {project.categoryLabel}
+                </p>
 
-                <div className="featured-tech-row">
-                  {project.items.map((item, idx) => (
-                    <p key={idx} className="iconss" style={{ margin: 0 }}>
-                      {item.icon} {item.label}
-                    </p>
+                <h3 className="mb-1.5 text-lg font-bold tracking-tight text-white">
+                  {project.projectName}
+                </h3>
+
+                <p className="mb-3 line-clamp-2 text-[13px] leading-[1.6] text-[#999]">
+                  {project.description}
+                </p>
+
+                <div className="mb-3 flex flex-wrap items-center gap-1.5">
+                  {project.items.map((item) => (
+                    <span
+                      key={item.label}
+                      className="inline-flex items-center gap-1 rounded-md border border-white/10 bg-white/3 px-2 py-0.5 text-[10px] text-[#b9c4be]"
+                    >
+                      <span className="text-[11px] text-[#00e89a]">
+                        {item.icon}
+                      </span>
+                      {item.label}
+                    </span>
                   ))}
                 </div>
 
-                {!project.private &&
-                  (project.liveLink || project.githupLink) && (
-                    <div className="featured-actions">
-                      {project.liveLink && (
-                        <a
-                          href={project.liveLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="featured-btn live"
-                        >
-                          View Live <IosShareIcon style={{ fontSize: 16 }} />
-                        </a>
-                      )}
-                      {project.githupLink && (
-                        <a
-                          href={project.githupLink}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="featured-btn gh"
-                        >
-                          <SiGithub size={18} /> Source Code
-                        </a>
-                      )}
-                    </div>
-                  )}
-
-                {project.private && (
-                  <div className="featured-nda-static">
-                    Private client project 
-                  </div>
+                {caseStudyLink ? (
+                  <a
+                    className="inline-flex items-center gap-1.5 text-[12px] font-bold text-[#00e89a] no-underline transition-colors hover:text-white"
+                    href={caseStudyLink}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    View <IosShareIcon className="text-xs" />
+                  </a>
+                ) : (
+                  <span className="text-[12px] font-semibold text-[#777]">
+                    Private client project
+                  </span>
                 )}
               </div>
-            </div>
+            </article>
           );
         })}
       </div>
