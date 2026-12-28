@@ -24,7 +24,7 @@ const cardData = [
     badge: "E-Commerce Platform",
     categoryLabel: "E-COMMERCE & SALES ANALYTICS",
     description:
-      "End-to-end MERN & Express 5 e-commerce platform with Redis caching (versioned invalidation, fail-open), Stripe webhooks, atomic bulkWrite stock guards, MongoDB aggregation analytics, OWASP security, and autocannon load/soak testing.",
+      "MERN stack e-commerce platform with Redis caching (versioned invalidation, fail-open), Stripe webhooks, MongoDB aggregation analytics, OWASP security, and autocannon load/soak testing.",
     items: [
       { icon: <SiNodedotjs />, label: "Node.js" },
       { icon: <SiExpress />, label: "Express" },
