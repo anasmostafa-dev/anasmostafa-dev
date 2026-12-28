@@ -56,7 +56,7 @@ const skillsData = [
       { icon: <SiMongodb />, label: "MongoDB" },
       { icon: <SiRedis />, label: "Redis" },
       { icon: <SiMongoose />, label: "Mongoose" },
-      { icon: <SiAjv />, label: "AJV (Validation)" },
+      { icon: <SiAjv />, label: "AJV" },
     ],
   },
   {
@@ -65,7 +65,7 @@ const skillsData = [
     desc: "Implementing secure user access and data protection standards.",
     items: [
       { icon: <SiJsonwebtokens />, label: "JWT" },
-      { icon: <Lock className="text-base" />, label: "Bcrypt (Encryption)" },
+      { icon: <Lock className="text-base" />, label: "Bcrypt" },
       { icon: <SiBuildkite size={"15px"} />, label: "Cookies Management" },
     ],
   },
