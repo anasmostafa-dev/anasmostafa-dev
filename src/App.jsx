@@ -31,7 +31,9 @@ function App() {
     const pageReady =
       document.readyState === "complete"
         ? Promise.resolve()
-        : new Promise((resolve) => window.addEventListener("load", resolve, { once: true }));
+        : new Promise((resolve) =>
+            window.addEventListener("load", resolve, { once: true }),
+          );
     const fontsReady = document.fonts?.ready ?? Promise.resolve();
 
     Promise.all([pageReady, fontsReady]).then(() => {
@@ -60,14 +62,16 @@ function App() {
       {isLoading ? (
         <div
           className={`fixed inset-0 z-[9999] grid place-items-center bg-[#050908] transition-all duration-[550ms] ${
-            isLoaderClosing ? "pointer-events-none opacity-0 blur-[6px]" : "opacity-100"
+            isLoaderClosing
+              ? "pointer-events-none opacity-0 blur-[6px]"
+              : "opacity-100"
           }`}
           role="status"
           aria-label="Loading portfolio"
         >
           <div className="flex items-center gap-4">
             <span className="grid h-12 w-12 place-items-center rounded-full border border-[#00e89a]/25 text-[13px] font-extrabold tracking-[0.08em] text-[#00e89a]">
-              AM
+              A
             </span>
             <span className="h-0.5 w-20 overflow-hidden bg-white/10">
               <span className="block h-full w-[45%] animate-[loader-progress_900ms_ease-in-out_infinite] bg-[#00e89a]" />

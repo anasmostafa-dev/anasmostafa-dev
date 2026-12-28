@@ -176,7 +176,7 @@ export default function Projects() {
                   {project.projectName}
                 </h3>
 
-                <p className="mb-3 line-clamp-2 text-[13px] leading-[1.6] text-[#999]">
+                <p className="mb-3 text-[13px] leading-[1.6] text-[#999] max-[680px]:text-[12px] max-[680px]:leading-[1.55]">
                   {project.description}
                 </p>
 

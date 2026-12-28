@@ -24,6 +24,7 @@ import {
   SiCodeblocks,
   SiTga,
   SiShadcnui,
+  SiAuth0,
 } from "react-icons/si";
 import PlaylistAddCheckCircleIcon from "@mui/icons-material/PlaylistAddCheckCircle";
 import BuildIcon from "@mui/icons-material/Build";
@@ -65,7 +66,7 @@ const skillsData = [
     desc: "Implementing secure user access and data protection standards.",
     items: [
       { icon: <SiJsonwebtokens />, label: "JWT" },
-      { icon: <Lock className="text-base" />, label: "Bcrypt" },
+      { icon: <SiAuth0 className="text-base" size={"13px"} />, label: "Bcrypt" },
       { icon: <SiBuildkite size={"15px"} />, label: "Cookies Management" },
     ],
   },
