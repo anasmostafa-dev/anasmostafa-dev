@@ -9,6 +9,7 @@ import {
   SiMui,
   SiNodedotjs,
   SiReact,
+  SiRedis,
   SiRedux,
   SiStripe,
   SiTailwindcss,
@@ -23,7 +24,7 @@ const cardData = [
     badge: "E-Commerce Platform",
     categoryLabel: "E-COMMERCE & SALES ANALYTICS",
     description:
-      "End-to-end MERN & Express 5 e-commerce platform with Stripe webhooks, atomic bulkWrite stock guards, MongoDB aggregation analytics, and OWASP security.",
+      "End-to-end MERN & Express 5 e-commerce platform with Redis caching (versioned invalidation, fail-open), Stripe webhooks, atomic bulkWrite stock guards, MongoDB aggregation analytics, OWASP security, and autocannon load/soak testing.",
     items: [
       { icon: <SiNodedotjs />, label: "Node.js" },
       { icon: <SiExpress />, label: "Express" },
@@ -31,6 +32,7 @@ const cardData = [
       { icon: <SiReact />, label: "React" },
       { icon: <SiTailwindcss />, label: "Tailwind" },
       { icon: <SiRedux />, label: "Redux" },
+      { icon: <SiRedis />, label: "Redis" },
       { icon: <SiStripe />, label: "Stripe" },
       { icon: <SiAuth0 />, label: "OWASP Security" },
       { icon: <SiGmail />, label: "Nodemailer" },
