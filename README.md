@@ -9,14 +9,13 @@ Building production web applications with clean APIs, caching, role-based access
 ---
 
 ### Core Stack
-- **Frontend:** React, Vite, Redux Toolkit, Tailwind CSS, Material UI, shadcn/ui
+- **Frontend:** React, Vite, Redux/Redux Toolkit, Tailwind CSS, Material UI, shadcn/ui
 - **Backend:** Node.js, Express, RESTful APIs, MongoDB & Mongoose, Redis, Stripe Webhooks
 
 ### Engineering Highlights
-- **E-Shop (Arabic E-Commerce):** Noon-inspired storefront with Redux state, Redis caching, Stripe webhooks, audit logs, and ERP-style admin analytics.
-- **Commercial Sales & Installment System:** MERN retail management platform (v1 & v2) with automated installment/delay calculations and monthly archiving.
-- **Book Story & CoursesHub:** Auth/RBAC workflows, inventory/order panels, and LMS architecture.
-- **Backend Reliability Patterns:** HttpOnly cookies, factory handlers, aggregation pipelines, `bulkWrite`, and Multer + Sharp + Cloudinary media flows.
+- **E-Shop:** MERN stack e-commerce platform with Redis caching (versioned invalidation, fail-open), Stripe webhooks, MongoDB aggregation analytics, OWASP security, and autocannon load/soak testing.
+- **Story:** A bespoke ERP solution replacing legacy paper workflows with automated installments, inventory procurement, and financial auditing..
+- **Book Story** Auth/RBAC workflows, inventory/order panels.
 
 ### Open to
 Junior Full-Stack, Part-Time, Remote, or Freelance opportunities.
