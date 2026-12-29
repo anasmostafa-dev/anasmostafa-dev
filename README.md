@@ -14,8 +14,7 @@ Building production web applications with clean APIs, caching, role-based access
 
 ### Engineering Highlights
 - **E-Shop:** MERN stack e-commerce platform with Redis caching (versioned invalidation, fail-open), Stripe webhooks, MongoDB aggregation analytics, OWASP security, and autocannon load/soak testing.
-- **Story:** A bespoke ERP solution replacing legacy paper workflows with automated installments, inventory procurement, and financial auditing..
-- **Book Story** Auth/RBAC workflows, inventory/order panels.
+- **Story:** A bespoke ERP solution replacing legacy paper workflows with automated installments, inventory procurement, and financial auditing.
 
 ### Open to
 Junior Full-Stack, Part-Time, Remote, or Freelance opportunities.
