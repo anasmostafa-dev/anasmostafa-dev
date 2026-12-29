@@ -63,7 +63,7 @@ export default function Header() {
           className="w-fit text-[22px] font-extrabold tracking-[-0.6px] text-white no-underline"
           href="#Home"
           onClick={() => setActiveHash("#projects")}
-          aria-label="Anas home"
+          aria-label="Anas Mostafa home"
         >
           ANAS<span className="text-[#00e89a]">.</span>
         </a>

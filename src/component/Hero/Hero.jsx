@@ -32,6 +32,7 @@ export default function Hero() {
           className="min-w-0 max-[680px]:order-2 max-[680px]:text-center"
           data-aos="fade-up"
         >
+          <span className="sr-only">Anas Mostafa - </span>
           <p className="mb-3.5 inline-flex items-center gap-2.25 rounded-full px-3 py-2 text-xs leading-[1.2]">
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#00e89a] shadow-[0_0_12px_rgba(0,232,154,0.5)]" />
             <span className="text-[#00e89a]">
