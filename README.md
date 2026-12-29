@@ -11,7 +11,6 @@ Building production web applications with clean APIs, caching, role-based access
 ### Core Stack
 - **Frontend:** React, Vite, Redux Toolkit, Tailwind CSS, Material UI, shadcn/ui
 - **Backend:** Node.js, Express, RESTful APIs, MongoDB & Mongoose, Redis, Stripe Webhooks
-- **In Progress / Tooling:** TypeScript, NestJS, PostgreSQL, Docker, React Native, Git & Linux (WSL)
 
 ### Engineering Highlights
 - **E-Shop (Arabic E-Commerce):** Noon-inspired storefront with Redux state, Redis caching, Stripe webhooks, audit logs, and ERP-style admin analytics.
