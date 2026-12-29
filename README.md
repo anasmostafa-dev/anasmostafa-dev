@@ -1,12 +1,23 @@
-# React + Vite
+# Anas Mostafa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Full-Stack Software Engineer** (MERN Stack) · CS Undergrad @ HTI · Sharqia, Egypt  
+Building production web applications with clean APIs, caching, role-based access, and responsive UIs.
 
-Currently, two official plugins are available:
+[![Portfolio](https://img.shields.io/badge/Portfolio-anasmostafa--dev.vercel.app-00e89a?style=flat-square)](https://anasmostafa-dev.vercel.app/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=flat-square)](https://www.linkedin.com/in/anas-mustafa-015858207/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## Expanding the ESLint configuration
+### Core Stack
+- **Frontend:** React, Vite, Redux Toolkit, Tailwind CSS, Material UI, shadcn/ui
+- **Backend:** Node.js, Express, RESTful APIs, MongoDB & Mongoose, Redis, Stripe Webhooks
+- **In Progress / Tooling:** TypeScript, NestJS, PostgreSQL, Docker, React Native, Git & Linux (WSL)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Engineering Highlights
+- **E-Shop (Arabic E-Commerce):** Noon-inspired storefront with Redux state, Redis caching, Stripe webhooks, audit logs, and ERP-style admin analytics.
+- **Commercial Sales & Installment System:** MERN retail management platform (v1 & v2) with automated installment/delay calculations and monthly archiving.
+- **Book Story & CoursesHub:** Auth/RBAC workflows, inventory/order panels, and LMS architecture.
+- **Backend Reliability Patterns:** HttpOnly cookies, factory handlers, aggregation pipelines, `bulkWrite`, and Multer + Sharp + Cloudinary media flows.
+
+### Open to
+Junior Full-Stack, Part-Time, Remote, or Freelance opportunities.
